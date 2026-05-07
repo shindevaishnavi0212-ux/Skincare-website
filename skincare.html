@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMIÈRE — Skincare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── CSS VARIABLES ── */
+    :root {
+      --cream:   #fdf8f3;
+      --blush:   #e8c9b4;
+      --rose:    #c97b63;
+      --deep:    #2d1f1a;
+      --sage:    #8fa68e;
+      --gold:    #c9a96e;
+      --text:    #4a3728;
+      --light:   #f5ede4;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; width: 100%; }
+
+    /* ── HEADER / NAV ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(253,248,243,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--blush);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--deep);
+    }
+    .logo span { color: var(--rose); }
+    nav ul {
+      display: flex; gap: 36px;
+    }
+    nav a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--rose); }
+    .header-icons {
+      display: flex; gap: 22px; align-items: center;
+    }
+    .header-icons svg {
+      width: 20px; height: 20px;
+      stroke: var(--text); fill: none;
+      cursor: pointer; transition: stroke 0.3s;
+    }
+    .header-icons svg:hover { stroke: var(--rose); }
+    .cart-btn {
+      position: relative;
+    }
+    .cart-btn .badge {
+      position: absolute; top: -6px; right: -6px;
+      width: 16px; height: 16px;
+      background: var(--rose);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.6rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 72px;
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .hero-left {
+      background: var(--light);
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 80px 72px;
+    }
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 28px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--deep);
+      margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; color: var(--rose); }
+    .hero-desc {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: #7a6156;
+      max-width: 380px;
+      margin-bottom: 48px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--deep);
+      color: #fff;
+      padding: 16px 36px;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 12px;
+      border: 1.5px solid var(--deep);
+      color: var(--deep);
+      padding: 15px 36px;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: transparent;
+    }
+    .btn-outline:hover { background: var(--deep); color: #fff; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .hero-right {
+      position: relative;
+      background: var(--blush);
+      overflow: hidden;
+    }
+    .hero-right .hero-img-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #e8c9b4 0%, #d4a58a 50%, #c97b63 100%);
+    }
+    .hero-visual {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Decorative product mockup */
+    .product-mockup {
+      position: relative;
+      width: 300px; height: 380px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+    .mockup-bottle {
+      width: 160px; height: 280px;
+      background: linear-gradient(160deg, #fdf4ee, #e8c4a0);
+      border-radius: 50px 50px 20px 20px;
+      margin: 0 auto;
+      box-shadow: 0 40px 80px rgba(45,31,26,0.25), inset 0 2px 4px rgba(255,255,255,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    .mockup-bottle::before {
+      content: '';
+      position: absolute; top: 20px; left: 20px; right: 20px; bottom: 60px;
+      border: 1.5px solid rgba(201,123,99,0.35);
+      border-radius: 36px 36px 8px 8px;
+    }
+    .mockup-bottle::after {
+      content: 'LUMIÈRE\ASerum No.1';
+      white-space: pre;
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem; text-align: center;
+      color: var(--rose); letter-spacing: 0.1em;
+    }
+    .mockup-cap {
+      width: 80px; height: 40px;
+      background: var(--deep);
+      border-radius: 12px 12px 0 0;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      position: absolute; bottom: 60px; right: 60px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--deep);
+      color: #fff;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .hero-badge span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      display: block;
+      animation: spin 20s linear infinite reverse;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--deep);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 24px;
+      padding: 0 40px;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blush);
+    }
+    .marquee-dot { color: var(--gold); font-size: 1.2rem; }
+
+    /* ── SECTION HEADING ── */
+    .section-head {
+      text-align: center;
+      padding: 80px 24px 48px;
+    }
+    .section-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--deep);
+      line-height: 1.1;
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+    .divider {
+      width: 48px; height: 1.5px;
+      background: var(--gold);
+      margin: 20px auto 0;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .products { padding: 0 48px 80px; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #ede3d8;
+      cursor: pointer;
+      transition: transform 0.35s, box-shadow 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(45,31,26,0.13);
+    }
+    .product-card:hover .card-overlay { opacity: 1; }
+    .card-img {
+      height: 300px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Each card gets its own gradient skin */
+    .card-img.skin-1 { background: linear-gradient(145deg, #fce8dc, #e8c4a0); }
+    .card-img.skin-2 { background: linear-gradient(145deg, #d9ead3, #b5ceac); }
+    .card-img.skin-3 { background: linear-gradient(145deg, #fce4ec, #f0b8c8); }
+    .card-img.skin-4 { background: linear-gradient(145deg, #e8eaf6, #b8bce8); }
+    .card-img.skin-5 { background: linear-gradient(145deg, #fff8e1, #f5dfa0); }
+    .card-img.skin-6 { background: linear-gradient(145deg, #f3e5f5, #d7b0e8); }
+    .card-img.skin-7 { background: linear-gradient(145deg, #e0f7fa, #9de0e8); }
+    .card-img.skin-8 { background: linear-gradient(145deg, #fce8dc, #f5c4a8); }
+
+    /* Mini bottle inside each card */
+    .mini-bottle {
+      width: 80px; height: 140px;
+      border-radius: 28px 28px 10px 10px;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12), inset 0 1px 2px rgba(255,255,255,0.8);
+      position: relative;
+      transition: transform 0.4s;
+    }
+    .product-card:hover .mini-bottle { transform: scale(1.08); }
+    .mini-cap {
+      width: 46px; height: 22px;
+      background: var(--deep);
+      border-radius: 6px 6px 0 0;
+      margin: 0 auto;
+      opacity: 0.85;
+    }
+
+    .card-overlay {
+      position: absolute; inset: 0;
+      background: rgba(45,31,26,0.07);
+      opacity: 0;
+      transition: opacity 0.35s;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 20px;
+    }
+    .quick-add {
+      background: var(--deep);
+      color: #fff;
+      border: none; cursor: pointer;
+      padding: 12px 28px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+    .quick-add:hover { background: var(--rose); }
+
+    .card-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      padding: 4px 10px;
+      text-transform: uppercase;
+    }
+    .card-body { padding: 22px 22px 28px; }
+    .card-category {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--deep);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 0.82rem;
+      color: #9a7e72;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--deep);
+    }
+    .card-price .old {
+      font-size: 0.9rem;
+      color: #bbb;
+      text-decoration: line-through;
+      margin-right: 6px;
+    }
+    .stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; }
+
+    /* ── BANNER / PROMO ── */
+    .promo-banner {
+      margin: 0 48px 80px;
+      background: var(--deep);
+      padding: 72px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-banner::before {
+      content: '';
+      position: absolute; top: -60px; right: 200px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,123,99,0.25), transparent 70%);
+    }
+    .promo-tag { font-size: 0.68rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; }
+    .promo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300; color: #fff; line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .promo-title em { font-style: italic; color: var(--blush); }
+    .promo-desc { font-size: 0.88rem; color: #b09a91; line-height: 1.9; margin-bottom: 36px; }
+    .promo-right {
+      display: flex; align-items: center; justify-content: center;
+      gap: 24px;
+    }
+    .promo-stat {
+      text-align: center;
+    }
+    .promo-stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; color: var(--blush); line-height: 1;
+    }
+    .promo-stat .lbl {
+      font-size: 0.65rem; letter-spacing: 0.2em; color: #7a6156; text-transform: uppercase; margin-top: 6px;
+    }
+    .promo-divider { width: 1px; height: 60px; background: #4a3728; }
+
+    /* ── INGREDIENTS ── */
+    .ingredients { padding: 0 48px 80px; }
+    .ing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--blush);
+      border: 1px solid var(--blush);
+    }
+    .ing-card {
+      background: var(--cream);
+      padding: 48px 36px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .ing-card:hover { background: var(--light); }
+    .ing-icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    .ing-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+    .ing-desc {
+      font-size: 0.8rem;
+      color: #9a7e72;
+      line-height: 1.75;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 0 48px 80px; }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--light);
+      padding: 40px 36px;
+      border-left: 3px solid var(--rose);
+      transition: transform 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-4px); }
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--deep);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      font-family: 'Cormorant Garamond', serif;
+      color: #fff;
+    }
+    .av1 { background: var(--rose); }
+    .av2 { background: var(--sage); }
+    .av3 { background: var(--gold); }
+    .testi-name { font-size: 0.82rem; font-weight: 500; color: var(--deep); }
+    .testi-skin { font-size: 0.72rem; color: #9a7e72; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      margin: 0 48px 80px;
+      background: var(--light);
+      border: 1px solid var(--blush);
+      padding: 64px;
+      text-align: center;
+    }
+    .nl-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 300;
+      color: var(--deep);
+      margin-bottom: 12px;
+    }
+    .nl-desc { font-size: 0.88rem; color: #9a7e72; margin-bottom: 36px; }
+    .nl-form {
+      display: flex; gap: 0; max-width: 500px; margin: 0 auto;
+    }
+    .nl-input {
+      flex: 1;
+      border: 1.5px solid var(--blush);
+      border-right: none;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      font-family: 'Jost', sans-serif;
+      background: #fff;
+      outline: none;
+      color: var(--text);
+      transition: border-color 0.3s;
+    }
+    .nl-input:focus { border-color: var(--rose); }
+    .nl-btn {
+      background: var(--deep);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      transition: background 0.3s;
+    }
+    .nl-btn:hover { background: var(--rose); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      color: var(--blush);
+      padding: 64px 48px 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid #4a3728;
+      margin-bottom: 32px;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--rose); }
+    .footer-about {
+      font-size: 0.82rem;
+      line-height: 1.85;
+      color: #7a6156;
+      max-width: 260px;
+    }
+    .footer-col h4 {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a {
+      font-size: 0.82rem;
+      color: #7a6156;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: var(--blush); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 0.75rem; color: #4a3728; }
+    .footer-socials { display: flex; gap: 16px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid #4a3728;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #7a6156;
+    }
+    .social-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      header { padding: 0 24px; }
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 60px 36px; }
+      .hero-right { min-height: 420px; }
+      .products { padding: 0 24px 60px; }
+      .promo-banner { margin: 0 24px 60px; grid-template-columns: 1fr; padding: 48px 36px; }
+      .ing-grid { grid-template-columns: repeat(2,1fr); }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .newsletter { margin: 0 24px 60px; padding: 40px 24px; }
+      .testimonials, .ingredients { padding: 0 24px 60px; }
+      footer { padding: 48px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="logo">LUMI<span>È</span>RE</div>
+  <nav>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#ingredients">Ingredients</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+  </nav>
+  <div class="header-icons">
+    <!-- Search -->
+    <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <!-- Wishlist -->
+    <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <!-- Cart -->
+    <div class="cart-btn">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="badge">3</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">✦ New Collection 2025</p>
+    <h1 class="hero-title">
+      Skin that<br>
+      <em>glows</em><br>
+      naturally.
+    </h1>
+    <p class="hero-desc">
+      Luxurious, science-backed skincare crafted with the finest botanical ingredients. Reveal your skin's true radiance.
+    </p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-primary">Shop Now →</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-bg"></div>
+    <div class="hero-visual">
+      <div class="product-mockup">
+        <div class="mockup-cap"></div>
+        <div class="mockup-bottle"></div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span>★</span>
+      4.9<br>Rating
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MARQUEE ═══════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Cruelty Free <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Dermatologist Tested <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Clean Ingredients <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Vegan Formula <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Fragrance Free Options <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Sustainably Sourced <span class="marquee-dot">✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Cruelty Free <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Dermatologist Tested <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Clean Ingredients <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Vegan Formula <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Fragrance Free Options <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Sustainably Sourced <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ═══════════════ PRODUCTS ═══════════════ -->
+<section id="shop">
+  <div class="section-head fade-up">
+    <p class="section-tag">✦ Best Sellers</p>
+    <h2 class="section-title">Our <em>Beloved</em> Products</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="products">
+    <div class="product-grid">
+
+      <!-- Card 1 -->
+      <div class="product-card fade-up">
+        <div class="card-img skin-1">
+          <div>
+            <div class="mini-cap"></div>
+            <div class="mini-bottle"></div>
+          </div>
+          <div class="card-overlay">
+            <button class="quick-add" onclick="alert('Added to cart!')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-badge">Best Seller</div>
+        <div class="card-body">
+          <p class="card-category">Serum</p>
+          <h3 class="card-name">Vitamin C Glow Serum</h3>
+          <p class="card-desc">Brightens dark spots and evens skin tone with 15% Vitamin C complex.</p>
+          <div class="card-footer">
+            <div class="card-price"><span class="old">₹1,499</span>₹1,099</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card fade-up">
+        <div class="card-img skin-2">
+          <div>
+            <div class="mini-cap"></div>
+            <div class="mini-bottle"></div>
+          </div>
+          <div class="card-overlay">
+            <button class="quick-add" onclick="alert('Added to cart!')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Moisturiser</p>
+          <h3 class="card-name">Aloe Hydra Cream</h3>
+          <p class="card-desc">Deep hydration with aloe vera & hyaluronic acid. 48-hour moisture lock.</p>
+          <div class="card-footer">
+            <div class="card-price">₹899</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card fade-up">
+        <div class="card-img skin-3">
+          <div>
+            <div class="mini-cap"></div>
+            <div class="mini-bottle"></div>
+          </div>
+          <div class="card-overlay">
+            <button class="quick-add" onclick="alert('Added to cart!')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-badge">New</div>
+        <div class="card-body">
+          <p class="card-category">Face Wash</p>
+          <h3 class="card-name">Rose Petal Cleanser</h3>
+          <p class="card-desc">Gentle foaming cleanser with Bulgarian rose water. For all skin types.</p>
+          <div class="card-footer">
+            <div class="card-price">₹649</div>
+            <div class="stars">★★★★☆</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="product-card fade-up">
+        <div class="card-img skin-4">
+          <div>
+            <div class="mini-cap"></div>
+            <div class="mini-bottle"></div>
+          </div>
+          <div class="card-overlay">
+            <button class="quick-add" onclick="alert('Added to cart!')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Sunscreen</p>
+          <h3 class="card-name">SPF 50 Day Shield</h3>
+          <p class="card-desc">Lightweight, non-greasy sun protection with blue light defence. No white cast.</p>
+          <div class="card-footer">
+            <div class="card-price">₹799</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="product-card fade-up">
+        <div class="card-img skin-5">
+          <div>
+            <div class="mini-cap"></div>
+            <div class="mini-bottle"></div>
+          </div>
+          <div class="card-overlay">
+            <button class="quick-add" onclick="alert('Added to cart!')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-badge">Sale</div>
+        <div class="card-body">
+          <p class="card-category">Eye Care</p>
+          <h3 class="card-name">Peptide Eye Cream</h3>
+          <p class="card-desc">Reduces dark circles and puffiness. Caffeine + peptide infused formula.</p>
+          <div class="card-footer">
+            <div class="card-price"><span class="old">₹1,199</span>₹849</div>
+            <div class="stars">★★★★☆</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="product-card fade-up">
+        <div class="card-img skin-6">
+          <div>
+            <div class="mini-cap"></div>
+            <div class="mini-bottle"></div>
+          </div>
+          <div class="card-overlay">
+            <button class="quick-add" onclick="alert('Added to cart!')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Toner</p>
+          <h3 class="card-name">Lavender Balancing Toner</h3>
+          <p class="card-desc">Alcohol-free toner that tightens pores and preps skin for serums.</p>
+          <div class="card-footer">
+            <div class="card-price">₹549</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="product-card fade-up">
+        <div class="card-img skin-7">
+          <div>
+            <div class="mini-cap"></div>
+            <div class="mini-bottle"></div>
+          </div>
+          <div class="card-overlay">
+            <button class="quick-add" onclick="alert('Added to cart!')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-badge">New</div>
+        <div class="card-body">
+          <p class="card-category">Mask</p>
+          <h3 class="card-name">Niacinamide Clay Mask</h3>
+          <p class="card-desc">Deep-pore cleansing mask with 10% niacinamide. Minimizes pores visibly.</p>
+          <div class="card-footer">
+            <div class="card-price">₹749</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="product-card fade-up">
+        <div class="card-img skin-8">
+          <div>
+            <div class="mini-cap"></div>
+            <div class="mini-bottle"></div>
+          </div>
+          <div class="card-overlay">
+            <button class="quick-add" onclick="alert('Added to cart!')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Night Cream</p>
+          <h3 class="card-name">Retinol Renewal Cream</h3>
+          <p class="card-desc">Overnight repair cream with 0.3% retinol. Wake up to visibly firmer skin.</p>
+          <div class="card-footer">
+            <div class="card-price">₹1,299</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /product-grid -->
+  </div><!-- /products -->
+</section>
+
+<!-- ═══════════════ PROMO BANNER ═══════════════ -->
+<div class="promo-banner fade-up" id="about">
+  <div>
+    <p class="promo-tag">✦ Our Promise</p>
+    <h2 class="promo-title">Beauty built on <em>science & nature.</em></h2>
+    <p class="promo-desc">
+      Every LUMIÈRE formula is crafted in partnership with dermatologists, using clinically proven ingredients at effective concentrations. No fillers, no shortcuts — just real results.
+    </p>
+    <a href="#shop" class="btn-primary" style="display:inline-flex;">Explore All Products →</a>
+  </div>
+  <div class="promo-right">
+    <div class="promo-stat">
+      <div class="num">50K+</div>
+      <div class="lbl">Happy Customers</div>
+    </div>
+    <div class="promo-divider"></div>
+    <div class="promo-stat">
+      <div class="num">100%</div>
+      <div class="lbl">Clean Formula</div>
+    </div>
+    <div class="promo-divider"></div>
+    <div class="promo-stat">
+      <div class="num">4.9★</div>
+      <div class="lbl">Avg. Rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ INGREDIENTS ═══════════════ -->
+<section id="ingredients">
+  <div class="section-head fade-up">
+    <p class="section-tag">✦ Inside Every Drop</p>
+    <h2 class="section-title">Power <em>Ingredients</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="ingredients">
+    <div class="ing-grid">
+      <div class="ing-card fade-up">
+        <div class="ing-icon">🌿</div>
+        <h3 class="ing-name">Hyaluronic Acid</h3>
+        <p class="ing-desc">Holds 1000x its weight in water. Plumps and hydrates skin from deep within.</p>
+      </div>
+      <div class="ing-card fade-up">
+        <div class="ing-icon">🍊</div>
+        <h3 class="ing-name">Vitamin C</h3>
+        <p class="ing-desc">Brightens dark spots, boosts collagen, and protects against free radicals.</p>
+      </div>
+      <div class="ing-card fade-up">
+        <div class="ing-icon">🌹</div>
+        <h3 class="ing-name">Rose Hip Oil</h3>
+        <p class="ing-desc">Rich in Omega-3 and Omega-6. Reduces scars and evens out skin texture.</p>
+      </div>
+      <div class="ing-card fade-up">
+        <div class="ing-icon">🧪</div>
+        <h3 class="ing-name">Niacinamide</h3>
+        <p class="ing-desc">Minimizes pores, controls oil, and strengthens the skin barrier over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section id="reviews">
+  <div class="section-head fade-up">
+    <p class="section-tag">✦ Real Reviews</p>
+    <h2 class="section-title">What our <em>customers</em> say</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="testimonials">
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <p class="testi-quote">"The Vitamin C serum changed my skin completely. In just 3 weeks my dark spots faded and my skin looks so much brighter!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar av1">P</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-skin">Combination Skin · Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <p class="testi-quote">"I've tried so many moisturisers but the Aloe Hydra Cream is the only one that keeps my oily skin balanced all day without being heavy."</p>
+        <div class="testi-author">
+          <div class="testi-avatar av2">A</div>
+          <div>
+            <div class="testi-name">Ananya Rao</div>
+            <div class="testi-skin">Oily Skin · Bangalore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <p class="testi-quote">"The SPF 50 sunscreen is a game changer! No white cast, no greasiness. My go-to every single morning before stepping out."</p>
+        <div class="testi-author">
+          <div class="testi-avatar av3">R</div>
+          <div>
+            <div class="testi-name">Rohan Mehta</div>
+            <div class="testi-skin">Sensitive Skin · Delhi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NEWSLETTER ═══════════════ -->
+<div class="newsletter fade-up">
+  <h2 class="nl-title">Get 10% off your first order</h2>
+  <p class="nl-desc">Join our community for skincare tips, new launches and exclusive deals.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Enter your email address"/>
+    <button class="nl-btn">Subscribe</button>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">LUMI<span>È</span>RE</div>
+      <p class="footer-about">Luxury skincare rooted in science. Crafted for real skin, real results — because everyone deserves to glow.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Serums</a></li>
+        <li><a href="#">Moisturisers</a></li>
+        <li><a href="#">Cleansers</a></li>
+        <li><a href="#">Sunscreen</a></li>
+        <li><a href="#">Eye Care</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Skin Quiz</a></li>
+        <li><a href="#">How to Use</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Ingredients</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 LUMIÈRE Skincare. All rights reserved.</p>
+    <div class="footer-socials">
+      <div class="social-btn">ig</div>
+      <div class="social-btn">yt</div>
+      <div class="social-btn">fb</div>
+      <div class="social-btn">tw</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ SCROLL ANIMATION JS ═══════════════ -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
